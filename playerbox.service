@@ -1,0 +1,18 @@
+[Unit]
+Description=Playerbox USB video looper
+Wants=seatd.service
+After=local-fs.target seatd.service
+
+[Service]
+# labwc = minimal Wayland compositor (no desktop), runs only the player loop.
+# Player exits -> labwc exits -> systemd restarts both.
+RuntimeDirectory=playerbox
+RuntimeDirectoryMode=0700
+Environment=XDG_RUNTIME_DIR=/run/playerbox LIBSEAT_BACKEND=seatd
+# labwc splits -s without a shell, hence sh -c
+ExecStart=/usr/bin/labwc -s "sh -c '/usr/local/bin/playerbox; labwc --exit'"
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

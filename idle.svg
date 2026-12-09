@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <rect width="3840" height="2160" fill="#000"/>
+  <image href="logo.svg" x="1320" y="560" width="1200" height="600" preserveAspectRatio="xMidYMid meet"/>
+  <text x="1920" y="1480" fill="#bbb" font-family="DejaVu Sans" font-size="96" text-anchor="middle">@TEXT@</text>
+</svg>
