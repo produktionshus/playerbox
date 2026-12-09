@@ -163,8 +163,8 @@ if (( ! ONLY )); then
     systemctl disable getty@tty1         # no login prompt on screen
 fi
 
-# wired network only + silent boot: no wifi/bt; no text, cursor or screen blanking
-grep -q disable-wifi $BOOT/config.txt || \
+# wired network only (not --companion-only) + silent boot: no wifi/bt; no text, cursor or screen blanking
+(( ONLY )) || grep -q disable-wifi $BOOT/config.txt || \
     printf '\n[all]\ndtoverlay=disable-wifi\ndtoverlay=disable-bt\n' >> $BOOT/config.txt
 grep -q consoleblank $BOOT/cmdline.txt || \
     sed -i '1 s/$/ quiet loglevel=3 logo.nologo consoleblank=0 vt.global_cursor_default=0/' $BOOT/cmdline.txt
